@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Book</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-update {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .btn-update:hover {
+            background-color: #0b5ed7;
+        }
+
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background-color: #5c636a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Update Book</h1>
+
+      <form method="post" action="{% url 'books:edit_book' book.id %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="id" value="{{ id }}">
+
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ book.title }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input
+                    type="text"
+                    id="author"
+                    name="author"
+                    value="{{ book.author }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input
+                    type="text"
+                    id="price"
+                    name="price"
+                    value="{{ book.price }}"
+                    required
+                >
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input
+                    type="text"
+                    id="year"
+                    name="year"
+                    value="{{ book.year }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    value="{{ book.description }}"
+                    required
+                >
+            </div>         
+            
+
+            <div class="form-group">
+                <label for="stock">Stock</label>
+                <input
+                    type="text"
+                    id="stock"
+                    name="stock"
+                    value="{{ book.stock }}"
+                    required
+                >
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-update">
+                    Update Book
+                </button>
+
+                <a href="{% url 'books:books_list' %}" class="btn btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

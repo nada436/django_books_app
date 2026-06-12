@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .detail {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            color: white;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+            color: black;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>{{ book.title }}</h1>
+
+        <div class="detail">
+            <span class="label">Author:</span>
+            {{ book.author }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Year:</span>
+            {{ book.year }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Description:</span>
+            {{ book.description }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Price:</span>
+            ${{ book.price }}
+        </div>
+
+        <div class="detail">
+            <span class="label">Stock:</span>
+            {{ book.stock }}
+        </div>
+
+        <div class="actions">
+           
+             <a href="{% url 'books:update_book' book.id %}" class="btn btn-warning">
+                Edit
+            </a>
+
+            <a href="{% url 'books:delete_book' book.id %}" class="btn btn-danger">
+                Delete
+            </a>
+            <a href="{% url 'books:books_list' %}" class="btn btn-secondary">
+                Back
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
