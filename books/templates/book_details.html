@@ -78,33 +78,24 @@
         <h1>{{ book.title }}</h1>
 
         <div class="detail">
-            <span class="label">Author:</span>
-            {{ book.author }}
-        </div>
-
-        <div class="detail">
-            <span class="label">Year:</span>
-            {{ book.year }}
-        </div>
-
-        <div class="detail">
             <span class="label">Description:</span>
-            {{ book.description }}
+            {{ book.description}}
         </div>
 
         <div class="detail">
-            <span class="label">Price:</span>
-            ${{ book.price }}
+            <span class="label">Rate:</span>
+            {{ book.rate }}
         </div>
 
         <div class="detail">
-            <span class="label">Stock:</span>
-            {{ book.stock }}
+            <span class="label">Views:</span>
+            {{ book.views}}
         </div>
+
 
         <div class="actions">
            
-             <a href="{% url 'books:update_book' book.id %}" class="btn btn-warning">
+             <a href="{% url 'books:edit_book' book.id %}" class="btn btn-warning">
                 Edit
             </a>
 
