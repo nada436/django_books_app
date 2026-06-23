@@ -1,109 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Update Book</title>
-
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 20px;
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Cormorant Garamond', serif; }
 
-        .container {
-            max-width: 600px;
-            margin: 40px auto;
-        }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        label {
+        /* Style Django's auto-rendered form fields */
+        .create-form p { margin-bottom: 18px; }
+        .create-form label {
             display: block;
             margin-bottom: 6px;
-            font-weight: bold;
-            color: #555;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #8B6F47;
         }
-
-        input[type="text"] {
+        .create-form input,
+        .create-form select,
+        .create-form textarea {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 12px 14px;
+            border: 1px solid #D4C4B0;
+            border-radius: 8px;
+            background-color: #FFFBF7;
+            font-size: 14px;
+            color: #3C3C3C;
             box-sizing: border-box;
-            font-size: 14px;
+            font-family: 'Inter', sans-serif;
         }
-
-        .actions {
-            margin-top: 25px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 6px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .btn-update {
-            background-color: #0d6efd;
-            color: white;
-        }
-
-        .btn-update:hover {
-            background-color: #0b5ed7;
-        }
-
-        .btn-cancel {
-            background-color: #6c757d;
-            color: white;
-        }
-
-        .btn-cancel:hover {
-            background-color: #5c636a;
+        .create-form input:focus,
+        .create-form select:focus,
+        .create-form textarea:focus {
+            outline: none;
+            border-color: #9D7552;
+            box-shadow: 0 0 0 3px rgba(157, 117, 82, 0.1);
         }
     </style>
 </head>
+<body class="bg-[#F5F1ED] min-h-screen">
 
-<body>
+    <div class="max-w-xl mx-auto px-6 py-14">
 
-<div class="container">
-    <div class="card">
+        <div class="bg-white border border-[#D4C4B0] rounded-2xl shadow-sm p-10">
 
-        <h1>add Book</h1>
+            <h1 class="font-display text-4xl font-semibold text-center text-[#3C3C3C] mb-8">Add Book</h1>
 
-      <form method="post" class="form">
-        {% csrf_token %}  
-        {{ form.as_p  }}
-        <button type="submit" class="btn btn-update">
-            add
-        </button>
-        <a href="{% url 'books:books_list' %}" class="btn btn-cancel">
-            Cancel
-        </a>
-      </form>        
+            <form method="post" class="create-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="flex gap-3 mt-8">
+                    <button type="submit"
+                            class="px-6 py-2.5 rounded-lg font-medium text-white bg-[#9D7552] hover:bg-[#7F603F] transition-colors duration-200">
+                        Add
+                    </button>
+                    <a href="{% url 'books:books_list' %}"
+                       class="px-6 py-2.5 rounded-lg font-medium text-[#3C3C3C] bg-[#E8DDD0] hover:bg-[#DDD2C8] transition-colors duration-200">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
 
     </div>
-</div>
 
 </body>
 </html>
